@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Никитос Pro Max</title>
+<title>Никитос 18 Pro Max</title>
 <meta name="description" content="Встречайте. Никитос Pro Max. Опаздывает красиво.">
-<meta property="og:title" content="Никитос Pro Max">
+<meta property="og:title" content="Никитос 18 Pro Max">
 <meta property="og:description" content="Встречайте. Самый Никитос из всех Никитосов. Снова.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
@@ -97,8 +97,9 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1100px; margin: 60px auto 0; text-align: left; }
   .card { background: var(--card); border-radius: 28px; padding: 36px 32px; border: 1px solid #1c1c1f; overflow: hidden; position: relative; }
   .card .k { color: var(--muted); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-  .card .v { font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.03em; margin: 10px 0 12px; line-height: 1.05; }
+  .card .v { overflow-wrap: break-word; hyphens: auto; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; letter-spacing: -.03em; margin: 10px 0 12px; line-height: 1.05; }
   .card p { color: #a1a1a6; font-size: 17px; }
+  .card .k { padding-right: 64px; }
   .card .em { font-size: 54px; position: absolute; right: 22px; top: 18px; opacity: .9; }
   .card.wide { grid-column: 1 / -1; }
 
@@ -208,10 +209,10 @@
 <!-- ============ HERO ============ -->
 <section id="hero">
   <div class="meet">Встречайте.</div>
-  <h1 class="grad">Никитос Pro&nbsp;Max</h1>
+  <h1 class="grad">Никитос 18 Pro&nbsp;Max</h1>
   <div class="tag">Опаздывает красиво.</div>
   <div id="heroCanvasWrap"><canvas id="heroCanvas"></canvas></div>
-  <div class="hint">Покрути его. Он не против.</div>
+  <div class="hint">Покрути его. Или потыкай 10 раз — он не против.</div>
   <div class="scroll-cue"></div>
 </section>
 
@@ -265,20 +266,20 @@
     <div class="card reveal d1">
       <span class="em">⏱️</span>
       <div class="k">Время отклика</div>
-      <div class="v">«Выхожу» — 1 сек</div>
+      <div class="v">«Выхожу» —&nbsp;1&nbsp;сек</div>
       <p>Фактический выход — 10 минут. Разница компенсируется стилем.</p>
     </div>
     <div class="card reveal d2">
       <span class="em">🛡️</span>
-      <div class="k">Защита</div>
-      <div class="v">Класс Особо&nbsp;Безопасный</div>
+      <div class="k">Защита · класс</div>
+      <div class="v">Особо безопасный</div>
       <p>От дождя — клетчатая кепка. От холода — капюшон. От всего остального — не защищён. Официально уязвимый.</p>
     </div>
     <div class="card wide reveal">
-      <span class="em">😁</span>
-      <div class="k">Улыбка</div>
-      <div class="v">Армированная. Сталью.</div>
-      <p>Брекеты Pro с отражением фар. В темноте улыбка видна раньше, чем сам Никитос. Защищена от ударов, но не от Биг Мака.</p>
+      <span class="em">🔓</span>
+      <div class="k">Обновление системы</div>
+      <div class="v">Версия 18.0. Совершеннолетие разблокировано.</div>
+      <p>Первый релиз — 28 ноября 2008 года. С тех пор 18 крупных обновлений, ни одного отката. Новые функции: официально взрослый. Старые функции: всё ещё опаздывает на 10 минут.</p>
     </div>
   </div>
 </section>
@@ -347,10 +348,10 @@
   <h2 class="reveal d1 grad">Революция.<br>Почти&nbsp;незаметная.</h2>
   <table class="reveal d2">
     <thead>
-      <tr><th></th><th style="color:var(--muted)">Никитос<small>прошлогодний</small></th><th>Никитос Pro Max<small>новый</small></th></tr>
+      <tr><th></th><th style="color:var(--muted)">Никитос 17<small>прошлогодний</small></th><th>Никитос 18 Pro Max<small>новый</small></th></tr>
     </thead>
     <tbody>
-      <tr><td>Возраст</td><td class="old">Молодой</td><td class="new">На год старше. Всё ещё молодой</td></tr>
+      <tr><td>Возраст</td><td class="old">17. Почти</td><td class="new">18. Официально взрослый. Неофициально — нет</td></tr>
       <tr><td>Опоздание</td><td class="old">10 минут</td><td class="new">10 минут (стабильность)</td></tr>
       <tr><td>Ранг в ML</td><td class="old">«Скоро апну»</td><td class="new">«Вот-вот апну»</td></tr>
       <tr><td>Любимое блюдо</td><td class="old">Биг Мак</td><td class="new">Биг Мак. Зачем менять идеальное</td></tr>
@@ -444,11 +445,11 @@
     <button id="reveal" class="reveal d2">Показать</button>
   </div>
   <div id="bday">
-    <div class="eyebrow gold">28 ноября</div>
-    <h2 class="grad-gold">С днём рождения, Никитос!</h2>
+    <div class="eyebrow gold">28 ноября · 18 лет</div>
+    <h2 class="grad-gold">С 18-летием, Никитос!</h2>
     <div class="viewer" id="finaleViewer"><canvas id="finaleCanvas"></canvas></div>
     <div class="letter">
-      <p>Вась, с днём рождения!</p>
+      <p>Вась, с днём рождения! Восемнадцать — это серьёзно. Теперь ты официально взрослый, а значит, опаздывать на 10 минут ты можешь уже совершенно законно.</p>
       <p>Желаю, чтобы Биг Маки никогда не заканчивались, тиммейты перестали фидить, а ранг апался сам собой, пока ты ещё обуваешься. Чтобы на белых Форсах за весь год не появилось ни одной складки, а кепка сидела так же ровно, как сейчас.</p>
       <p>Ты — тот самый друг, ради которого не жалко постоять 10 минут у подъезда. Да хоть двадцать. (Нет, двадцать — это уже много, Вась.) Спасибо, что ты всегда КМС по присутствию в моей жизни и держишь весь район в смехе.</p>
       <p>Расти, кайфуй, будь собой и запомни главное:</p>
@@ -464,7 +465,7 @@
   <p>** Биг Мак в комплект не входит. Ноутбук продаётся отдельно и уже устал. Ранг «скоро апну» является прогнозом и не является публичной офертой.</p>
   <p>*** Все упомянутые бренды принадлежат своим владельцам и понятия не имеют, кто такой Никитос. Пока что.</p>
   <p>Качество проверено Товарищем Тишиной. Контроль осуществлял заместитель заместителя. Смотрящий за происходящим — присутствовал.</p>
-  <p>Никитос Inc. © 2026. Все права защищены. Сделано с любовью за одну ночь. Вась.</p>
+  <p>Никитос Inc. © 2008–2026. Все права защищены. Сделано с любовью за одну ночь. Вась.</p>
 </footer>
 
 <svg width="0" height="0" style="position:absolute">
@@ -588,9 +589,9 @@ function buildVoxels() {
   put(-1, 26, 3, C.skinShade); put(0, 26, 3, C.skinShade);
   // the mole
   put(2, 26, 3, C.mole);
-  // smile with braces
+  // smile
   put(-2, 25, 3, C.mouth); put(1, 25, 3, C.mouth);
-  put(-1, 25, 3, C.teeth); put(0, 25, 3, C.braces);
+  put(-1, 25, 3, C.teeth); put(0, 25, 3, C.teeth);
   // dark brown hair with a straight fringe
   const hC = (x, y, z) => hash(x, y, z) > .7 ? C.hairDark : C.hair;
   box(-4, 3, 31, 31, 3, 3, hC);                 // fringe
@@ -836,12 +837,13 @@ function toast(msg, ms = 2600) {
 // ---- hero viewer + click easter egg
 const hero = createViewer(document.getElementById('heroCanvas'), { intro: true, startRot: -0.6 });
 let clicks = 0;
-const clickLines = ['Вась?', 'Вась, ну чё', 'Он думает, что ты его торопишь', 'Ещё немного — и он выйдет', 'Вась, хватит тыкать'];
-hero.onClick(() => {
+const clickLines = ['Вась?', 'Вась, ну чё', 'Он думает, что ты его торопишь', 'Ещё немного — и он выйдет', 'Он почти готов…', 'Вась, ну хватит'];
+function eggClick(viewer) {
   clicks++;
-  if (clicks % 10 === 0) { hero.jump(); toast('🏆 Секретный режим: Никитос апнул ранг!'); }
-  else if (clicks >= 3) toast(clickLines[Math.min(clickLines.length - 1, Math.floor((clicks % 10) / 2))], 1400);
-});
+  if (clicks % 10 === 0) { viewer.jump(); confetti(); toast('🏆 Секретный режим: Никитос апнул ранг!'); }
+  else toast(clickLines[Math.min(clickLines.length - 1, Math.floor(((clicks % 10) - 1) / 2))] + '  ·  ' + (clicks % 10) + '/10', 1300);
+}
+hero.onClick(() => eggClick(hero));
 
 // ---- colors viewer
 const colorView = createViewer(document.getElementById('colorCanvas'), { startRot: .5, autoSpeed: .35 });
@@ -854,6 +856,7 @@ const SWATCHES = [
   { vovchik: true, name: 'Режим «Вовчик»', sub: 'Куртка в комплект не входит. Цепь — входит.',
     bg: 'repeating-linear-gradient(90deg,#2a2522 0 3px,transparent 3px 9px),repeating-linear-gradient(0deg,#2a2522 0 3px,transparent 3px 9px),#c9a66b' },
 ];
+colorView.onClick(() => eggClick(colorView));
 const swWrap = document.getElementById('swatches');
 const swName = document.getElementById('swName'), swSub = document.getElementById('swSub');
 SWATCHES.forEach((s, i) => {
