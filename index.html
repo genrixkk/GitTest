@@ -9,6 +9,16 @@
 <meta property="og:description" content="Встречайте. Самый Никитос из всех Никитосов. Снова.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+<script>
+  // Always open the page from the top: no restored scroll position, no #anchor jump.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  toTop();
+  addEventListener('DOMContentLoaded', toTop);
+  addEventListener('load', toTop);
+  addEventListener('pageshow', e => { if (e.persisted) toTop(); });
+</script>
 <style>
   :root {
     --bg: #000;
@@ -1085,6 +1095,12 @@ window.addEventListener('keydown', e => {
   typed = (typed + e.key.toLowerCase()).slice(-4);
   if (typed === 'вась' || typed === 'dfcm') vasya();
 });
+
+/* ---- menu links scroll smoothly without putting #anchors into the address ---- */
+document.querySelectorAll('nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
 
 /* ---- keynote promo: teaser video + voiceover ---- */
 const promo = document.getElementById('promo'), pv = document.getElementById('promoVideo'), pt = document.getElementById('promoTitle');
