@@ -250,6 +250,11 @@
 
   .pill-btn.watch { opacity: 0; animation: fadeUp 1s 3.6s forwards; margin-top: 18px; }
   #promo { position: fixed; inset: 0; z-index: 130; background: #000; display: none; align-items: center; justify-content: center; }
+  /* While a full-screen overlay is open, hide the page underneath so nothing
+     shows through behind the mobile browser bars (iOS Safari / Telegram). */
+  #promo, #call { min-height: 100vh; min-height: 100lvh; }
+  body.overlay-open { overflow: hidden; }
+  body.overlay-open > *:not(#promo):not(#call):not(#toast):not(#confetti):not(script) { visibility: hidden !important; }
   #promo.show { display: flex; }
   #promo video { width: 100%; height: 100%; object-fit: contain; transition: opacity 1s, filter 1s; }
   #promo video.dim { opacity: .35; filter: blur(4px); }
@@ -1114,6 +1119,13 @@ document.querySelectorAll('nav a[href^="#"]').forEach(a => a.addEventListener('c
   e.preventDefault();
   document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }));
+
+/* ---- hide the page behind full-screen overlays ---- */
+{
+  const ovs = [document.getElementById('promo'), document.getElementById('call')];
+  const sync = () => document.body.classList.toggle('overlay-open', ovs.some(o => o.classList.contains('show')));
+  ovs.forEach(o => new MutationObserver(sync).observe(o, { attributes: true, attributeFilter: ['class'] }));
+}
 
 /* ---- keynote promo: teaser video + voiceover ---- */
 const promo = document.getElementById('promo'), pv = document.getElementById('promoVideo'), pt = document.getElementById('promoTitle');
