@@ -1074,7 +1074,7 @@ document.getElementById('reveal').addEventListener('click', () => {
   }
   b.scrollIntoView({ behavior: 'smooth', block: 'start' });
   finaleVoice.currentTime = 0; finaleVoice.play().catch(() => {});
-  setTimeout(() => { confetti(); chime(); }, 2300);
+  setTimeout(() => { confetti(); chime(); }, 3300);
   setTimeout(confetti, 3900);
 });
 
@@ -1098,9 +1098,13 @@ function closePromo() {
 document.getElementById('watchBtn').onclick = () => {
   promo.classList.add('show'); pt.classList.remove('show'); pv.classList.remove('dim');
   pv.currentTime = 0; pv.volume = .35; pv.play().catch(() => {});
-  introVoice.currentTime = 0; setTimeout(() => introVoice.play().catch(() => {}), 400);
+  introVoice.currentTime = 0; setTimeout(() => introVoice.play().catch(() => {}), 300);
 };
-pv.addEventListener('ended', () => { pv.classList.add('dim'); pt.classList.add('show'); });
+// the title lands together with the voice saying «Никитос. Восемнадцать. Про Макс.»
+introVoice.addEventListener('timeupdate', () => {
+  if (introVoice.duration && introVoice.currentTime > introVoice.duration - 4.6 && !pt.classList.contains('show')) { pv.classList.add('dim'); pt.classList.add('show'); }
+});
+pv.addEventListener('ended', () => { if (introVoice.paused) { pv.classList.add('dim'); pt.classList.add('show'); } });
 introVoice.addEventListener('ended', () => { promoTimer = setTimeout(closePromo, 2200); });
 document.getElementById('promoClose').onclick = closePromo;
 promo.addEventListener('click', e => { if (e.target === promo) closePromo(); });
