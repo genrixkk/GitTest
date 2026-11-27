@@ -231,6 +231,17 @@
   #call .acc { background: #30d158; animation: wiggle 1s infinite; }
   @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 
+  .pill-btn.watch { opacity: 0; animation: fadeUp 1s 3.6s forwards; margin-top: 18px; }
+  #promo { position: fixed; inset: 0; z-index: 130; background: #000; display: none; align-items: center; justify-content: center; }
+  #promo.show { display: flex; }
+  #promo video { width: 100%; height: 100%; object-fit: contain; transition: opacity 1s, filter 1s; }
+  #promo video.dim { opacity: .35; filter: blur(4px); }
+  #promoTitle { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+  #promoTitle.show { opacity: 1; }
+  #promoTitle h1 { font-size: clamp(48px, 10vw, 140px); }
+  #promoTitle div { font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; margin-top: 10px; }
+  #promoClose { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 20px; cursor: pointer; }
+
   /* easter egg tracker */
   #eggs { position: fixed; left: 16px; bottom: 16px; z-index: 60; background: rgba(28,28,30,.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid #3a3a3c; color: #fff; border-radius: 980px; padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform .2s; }
   #eggs:hover { transform: scale(1.05); }
@@ -270,6 +281,7 @@
   <div class="tag">Опаздывает красиво.</div>
   <div id="heroCanvasWrap"><canvas id="heroCanvas"></canvas></div>
   <div class="hint">Покрути его. Или потыкай 10 раз — он не против.</div>
+  <button class="pill-btn watch" id="watchBtn">▶ Смотреть презентацию (со звуком)</button>
   <div class="scroll-cue"></div>
 </section>
 
@@ -563,6 +575,11 @@
     <ellipse cx="15" cy="6" rx="2.4" ry="5" transform="rotate(15 15 6)"/>
   </symbol>
 </svg>
+<div id="promo">
+  <video id="promoVideo" src="media/teaser.mp4" playsinline preload="auto"></video>
+  <div id="promoTitle"><h1 class="grad">Никитос 18 Pro&nbsp;Max</h1><div>Опаздывает красиво.</div></div>
+  <button id="promoClose" aria-label="Закрыть">✕</button>
+</div>
 <div id="call">
   <div>
     <div class="sub">входящий вызов…</div>
@@ -1056,9 +1073,9 @@ document.getElementById('reveal').addEventListener('click', () => {
     createViewer(document.getElementById('finaleCanvas'), { dance: true, autoSpeed: .9, zoom: 1.05 });
   }
   b.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  confetti();
-  chime();
-  setTimeout(confetti, 1600);
+  finaleVoice.currentTime = 0; finaleVoice.play().catch(() => {});
+  setTimeout(() => { confetti(); chime(); }, 2300);
+  setTimeout(confetti, 3900);
 });
 
 // ---- easter egg: type "вась" (or "dfcm" on an English layout)
@@ -1068,6 +1085,25 @@ window.addEventListener('keydown', e => {
   typed = (typed + e.key.toLowerCase()).slice(-4);
   if (typed === 'вась' || typed === 'dfcm') vasya();
 });
+
+/* ---- keynote promo: teaser video + voiceover ---- */
+const promo = document.getElementById('promo'), pv = document.getElementById('promoVideo'), pt = document.getElementById('promoTitle');
+const introVoice = new Audio('media/intro.mp3'), finaleVoice = new Audio('media/finale.mp3');
+introVoice.preload = finaleVoice.preload = 'auto';
+let promoTimer;
+function closePromo() {
+  clearTimeout(promoTimer);
+  promo.classList.remove('show'); pv.pause(); introVoice.pause();
+}
+document.getElementById('watchBtn').onclick = () => {
+  promo.classList.add('show'); pt.classList.remove('show'); pv.classList.remove('dim');
+  pv.currentTime = 0; pv.volume = .35; pv.play().catch(() => {});
+  introVoice.currentTime = 0; setTimeout(() => introVoice.play().catch(() => {}), 400);
+};
+pv.addEventListener('ended', () => { pv.classList.add('dim'); pt.classList.add('show'); });
+introVoice.addEventListener('ended', () => { promoTimer = setTimeout(closePromo, 2200); });
+document.getElementById('promoClose').onclick = closePromo;
+promo.addEventListener('click', e => { if (e.target === promo) closePromo(); });
 
 /* ---- easter egg tracker ---- */
 const EGGS = [
