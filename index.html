@@ -49,6 +49,11 @@
     border-bottom: 1px solid rgba(255,255,255,.06);
     font-size: 12px; color: #d2d2d7;
   }
+  /* Mobile browsers with a floating/translucent address bar (iOS Safari, Telegram)
+     show the page above the menu. Extend a solid backdrop upward so nothing
+     scrolls visibly behind the bars. Off-screen (harmless) on desktop. */
+  nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: #000; pointer-events: none; }
+  nav { background: rgba(0,0,0,.88) !important; }
   nav .logo { cursor: pointer; user-select: none; -webkit-user-select: none; font-weight: 700; font-size: 15px; color: var(--fg); letter-spacing: -.02em; }
   nav a { color: #d2d2d7; }
   nav a:hover { color: #fff; }
