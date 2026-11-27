@@ -61,7 +61,7 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .grad-ml {
-    background: linear-gradient(120deg, #7cc4ff, #a46bff 50%, #ff4fd8);
+    background: linear-gradient(120deg, #7cc4ff, #2f7bff 45%, #ff8a00);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .lead { max-width: 720px; margin: 28px auto 0; color: var(--muted); font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; }
@@ -111,7 +111,7 @@
   .outfit p { color: #a1a1a6; font-size: 16px; }
 
   /* ---------- MOBILE LEGENDS ---------- */
-  #ml { background: radial-gradient(ellipse at 50% 0%, #1d0f33 0%, #000 65%); }
+  #ml { background: radial-gradient(ellipse at 50% 0%, #0a1a33 0%, #000 65%); }
   .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 80px; margin-top: 70px; }
   .stat .n { font-size: clamp(44px, 6vw, 72px); font-weight: 700; letter-spacing: -.04em; }
   .stat .l { color: var(--muted); font-size: 17px; max-width: 220px; margin: 6px auto 0; }
@@ -142,7 +142,9 @@
 
   /* ---------- REGALIA ---------- */
   #regalia { background: radial-gradient(ellipse at 50% 20%, #1a1508 0%, #000 60%); }
-  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 44px 28px; max-width: 1100px; margin: 70px auto 0; }
+  .awards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 28px; max-width: 1100px; margin: 70px auto 0; }
+  @media (max-width: 980px) { .awards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .awards { grid-template-columns: 1fr; } }
   .award { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
   .award svg { width: 26px; height: 74px; flex: none; fill: #b8a27a; opacity: .85; }
   .award svg.r { transform: scaleX(-1); }
@@ -165,8 +167,8 @@
   #price h2 { font-size: clamp(48px, 9vw, 110px); }
   .price-big { font-size: clamp(24px, 3vw, 34px); font-weight: 600; margin-top: 18px; }
   .price-big s { color: var(--muted); }
-  .btn-zone { position: relative; height: 140px; max-width: 520px; margin: 40px auto 0; }
-  #buy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--accent); color: #fff; border: 0; border-radius: 980px; padding: 16px 34px; font-size: 18px; font-weight: 600; cursor: pointer; transition: left .25s cubic-bezier(.3,.8,.3,1), top .25s cubic-bezier(.3,.8,.3,1), background .3s; white-space: nowrap; font-family: inherit; }
+  .btn-zone { position: relative; height: 300px; max-width: 900px; margin: 40px auto 0; }
+  #buy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; background: var(--accent); color: #fff; border: 0; border-radius: 980px; padding: 16px 34px; font-size: 18px; font-weight: 600; cursor: pointer; transition: left .18s cubic-bezier(.2,.9,.3,1), top .18s cubic-bezier(.2,.9,.3,1), background .3s; white-space: nowrap; font-family: inherit; }
   #buy.sold { background: #2c2c2e; color: #86868b; cursor: default; }
   .buy-note { color: var(--muted); font-size: 15px; min-height: 1.4em; }
 
@@ -305,7 +307,7 @@
     <div class="card reveal d1">
       <span class="em">🎮</span>
       <div class="k">Аккумулятор</div>
-      <div class="v">До 6 часов в ML</div>
+      <div class="v">До 6 часов в RL</div>
       <p>Без подзарядки. Ноутбук садится раньше. Никитос — нет.</p>
     </div>
     <div class="card reveal d2">
@@ -370,14 +372,14 @@
   </div>
 </section>
 
-<!-- ============ MOBILE LEGENDS ============ -->
+<!-- ============ ROCKET LEAGUE ============ -->
 <section id="ml">
-  <div class="eyebrow reveal" style="color:#b18cff">Игровая производительность</div>
-  <h2 class="reveal d1 grad-ml">Создан для&nbsp;Mobile&nbsp;Legends.</h2>
-  <p class="lead reveal d2">На&nbsp;ноутбуке. Потому что телефон — это для слабых. Профессиональный подход к игре, которая называется <b>Mobile</b>.</p>
+  <div class="eyebrow reveal" style="color:#4fb3ff">Игровая производительность</div>
+  <h2 class="reveal d1 grad-ml">Создан для&nbsp;Rocket&nbsp;League.</h2>
+  <p class="lead reveal d2">Футбол. На машинах. Которые летают. <b>На ноутбуке.</b> Потому что обычный футбол — это слишком много бега, а обычная машина — слишком много ожидания у подъезда.</p>
   <div class="stats">
     <div class="stat reveal"><div class="n grad-ml">«Скоро апну»</div><div class="l">Текущий ранг. Уже третий сезон подряд</div></div>
-    <div class="stat reveal d1"><div class="n grad-ml">100%</div><div class="l">Поражений по вине тиммейтов</div></div>
+    <div class="stat reveal d1"><div class="n grad-ml">«What a save!»</div><div class="l">Пишет в чат после каждого пропущенного гола</div></div>
     <div class="stat reveal d2"><div class="n grad-ml">∞</div><div class="l">Количество «ещё одна катка и выхожу»</div></div>
   </div>
 </section>
@@ -431,7 +433,7 @@
     <tbody>
       <tr><td>Возраст</td><td class="old">17. Почти</td><td class="new">18. Официально взрослый. Неофициально — нет</td></tr>
       <tr><td>Опоздание</td><td class="old">10 минут</td><td class="new">10 минут (стабильность)</td></tr>
-      <tr><td>Ранг в ML</td><td class="old">«Скоро апну»</td><td class="new">«Вот-вот апну»</td></tr>
+      <tr><td>Ранг в Rocket League</td><td class="old">«Скоро апну»</td><td class="new">«Вот-вот апну»</td></tr>
       <tr><td>Любимое блюдо</td><td class="old">Биг Мак</td><td class="new">Биг Мак. Зачем менять идеальное</td></tr>
       <tr><td>Обращение</td><td class="old">Вась</td><td class="new">Вась™</td></tr>
       <tr><td>Складки на Форсах</td><td class="old">0</td><td class="new">0</td></tr>
@@ -456,7 +458,7 @@
 <section id="regalia">
   <div class="eyebrow gold reveal">Регалии и звания</div>
   <h2 class="reveal d1 grad">Самый титулованный.<br>Почти ни за что.</h2>
-  <p class="lead reveal d2">19 официальных званий. Ни одной медали. <b>Зато все честно заслуженные.</b></p>
+  <p class="lead reveal d2">20 официальных званий. Ни одной медали. <b>Зато все честно заслуженные.</b></p>
   <div class="awards">
     <div class="award reveal"><svg><use href="#laurel"/></svg><span>КМС по присутствию<small>Был везде. Делал ничего</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Особо безопасный<small>Сертификат №000</small></span><svg class="r"><use href="#laurel"/></svg></div>
@@ -466,7 +468,7 @@
     <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Держащий весь район в смехе<small>Иногда — непреднамеренно</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal"><svg><use href="#laurel"/></svg><span>Всемирно незаметный<small>Даже в кепке в клетку</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Товарищ Тишина<small>Пока не дали микрофон</small></span><svg class="r"><use href="#laurel"/></svg></div>
-    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Непобеждающий<small>Mobile Legends подтверждает</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Непобеждающий<small>Rocket League подтверждает</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal"><svg><use href="#laurel"/></svg><span>Заместитель стажёра<small>С правом подписи (нет)</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Держатель курток<small>Пока остальные в кадре</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Заместитель заместителя<small>Кадровый резерв</small></span><svg class="r"><use href="#laurel"/></svg></div>
@@ -476,6 +478,7 @@
     <div class="award reveal"><svg><use href="#laurel"/></svg><span>Товарищ Младшина<small>Звание присвоено пожизненно</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Уязвимый<small>Особенно к Биг Маку</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Смотрящий за происходящим<small>Просто смотрит</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Главнокомандующий по «погнали»<small>Без него никто бы не вышел из дома</small></span><svg class="r"><use href="#laurel"/></svg></div>
     <div class="award reveal"><svg><use href="#laurel"/></svg><span>Мастер тхэквон-до и тхэквон-после<small>Чёрный пояс по второму</small></span><svg class="r"><use href="#laurel"/></svg></div>
   </div>
 </section>
@@ -576,7 +579,7 @@
 <button id="eggs">🥚 Пасхалки: 0/7</button>
 <div id="eggPanel">
   <h4>Секреты Никитоса</h4>
-  <p>На сайте спрятано 7 пасхалок. Вот подсказки:</p>
+  <p>На сайте спрятано 7 пасхалок. Нажми на подсказку — перенесёт к нужному месту.</p>
   <ul id="eggList"></ul>
 </div>
 <div id="toast"></div>
@@ -891,7 +894,7 @@ function createViewer(canvas, opts = {}) {
     if (jumpT >= 0) {
       jumpT += dt;
       const p = Math.min(1, jumpT / 1.3);
-      y += Math.sin(p * Math.PI) * 16;
+      y += Math.sin(p * Math.PI) * (opts.jumpH ?? 16);
       extraRot = p * Math.PI * 4;
       s = 1 + Math.sin(p * Math.PI) * .08;
       if (p >= 1) jumpT = -1;
@@ -943,11 +946,11 @@ function eggClick(viewer) {
 hero.onClick(() => eggClick(hero));
 
 // ---- colors viewer
-const colorView = createViewer(document.getElementById('colorCanvas'), { startRot: .5, autoSpeed: .35 });
+const colorView = createViewer(document.getElementById('colorCanvas'), { startRot: .5, autoSpeed: .35, jumpH: 6, zoom: 1.12 });
 const SWATCHES = [
   { hex: '#8d9196', name: 'Серый Stone', sub: 'Классика. Оригинальный цвет.' },
   { hex: '#6b6f75', name: 'Серый после стирки', sub: 'Почти как новый. Почти.' },
-  { hex: '#3a3c40', name: 'Космический недосып', sub: 'После ночи в Mobile Legends.' },
+  { hex: '#3a3c40', name: 'Космический недосып', sub: 'После ночи в Rocket League.' },
   { hex: '#4d5258', name: 'Мокрый асфальт у подъезда', sub: 'Цвет, на который ты смотришь 10 минут.' },
   { hex: '#ffbc0d', name: 'Золотые арки', sub: 'Лимитированная серия. Пахнет картошкой фри.' },
   { vovchik: true, name: 'Режим «Вовчик»', sub: 'Куртка в комплект не входит. Цепь — входит.',
@@ -1002,18 +1005,26 @@ setInterval(updTimer, 1000); updTimer();
 
 // ---- run-away buy button
 const buy = document.getElementById('buy'), zone = buy.parentElement, buyNote = document.getElementById('buyNote');
-let escapes = 0, sold = false;
-const NOTES = ['Почти поймал', 'Он опаздывает даже тут', 'Вась, ну ты медленный', 'Последний шанс…'];
-function flee() {
+let escapes = 0, sold = false, lastFlee = 0;
+const NOTES = ['Почти поймал', 'Он опаздывает даже тут', 'Вась, ну ты медленный', 'Он ушёл гулять', 'Он уже в Макдональдсе', 'Не догонишь', 'Он в Rocket League, не отвлекай', 'What a save!', 'Он зовёт тебя покататься', 'Ещё чуть-чуть…', 'Последний шанс…'];
+function flee(px, py, touch) {
   if (sold) return;
+  const now = performance.now();
+  if (now - lastFlee < 140) return;
+  lastFlee = now;
   escapes++;
-  if (escapes > 5) return sellOut();
+  if (escapes > (touch ? 6 : 14)) return sellOut();
   const zr = zone.getBoundingClientRect(), br = buy.getBoundingClientRect();
-  const mx = (zr.width - br.width) / 2, my = (zr.height - br.height) / 2;
-  const nx = zr.width / 2 + (Math.random() * 2 - 1) * mx;
-  const ny = zr.height / 2 + (Math.random() * 2 - 1) * my;
-  buy.style.left = nx + 'px'; buy.style.top = ny + 'px';
-  buyNote.textContent = NOTES[Math.min(NOTES.length - 1, escapes - 1)];
+  const lx = px - zr.left, ly = py - zr.top;
+  const hw = br.width / 2 + 4, hh = br.height / 2 + 4;
+  let best = null, bd = -1;
+  for (let i = 0; i < 40; i++) {
+    const x = hw + Math.random() * (zr.width - 2 * hw), y = hh + Math.random() * (zr.height - 2 * hh);
+    const d = Math.hypot(x - lx, y - ly);
+    if (d > bd) { bd = d; best = [x, y]; }
+  }
+  buy.style.left = best[0] + 'px'; buy.style.top = best[1] + 'px';
+  buyNote.textContent = NOTES[Math.min(NOTES.length - 1, Math.floor((escapes - 1) * NOTES.length / (touch ? 6 : 14)))];
 }
 function sellOut() {
   egg('buy');
@@ -1023,8 +1034,16 @@ function sellOut() {
   buy.style.left = '50%'; buy.style.top = '50%';
   buyNote.textContent = 'Никитос Pro Max существует в единственном экземпляре. И он уже ваш.';
 }
-buy.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') flee(); });
-buy.addEventListener('click', () => { if (!sold) flee(); });
+// mouse: the button runs away as soon as the cursor gets close
+document.addEventListener('pointermove', e => {
+  if (sold || e.pointerType !== 'mouse') return;
+  const br = buy.getBoundingClientRect();
+  const dx = Math.max(Math.abs(e.clientX - (br.left + br.width / 2)) - br.width / 2, 0);
+  const dy = Math.max(Math.abs(e.clientY - (br.top + br.height / 2)) - br.height / 2, 0);
+  if (Math.hypot(dx, dy) < 60) flee(e.clientX, e.clientY, false);
+});
+// touch: jumps away after each tap
+buy.addEventListener('click', e => { if (!sold) flee(e.clientX, e.clientY, !matchMedia('(hover: hover)').matches); });
 
 // ---- one more thing
 let finaleStarted = false;
@@ -1052,28 +1071,33 @@ window.addEventListener('keydown', e => {
 
 /* ---- easter egg tracker ---- */
 const EGGS = [
-  ['tap10', 'Потыкай Никитоса 10 раз'],
-  ['vasya', 'Напиши «вась» на клавиатуре (на телефоне — тапни 5 раз по «Никитос» в меню)'],
-  ['where', 'Спроси «ты где?», пока он не ответит честно'],
-  ['feed', 'Накорми его до 100%'],
-  ['call', 'Попробуй остаться дома'],
-  ['vovchik', 'Найди запретный цвет'],
-  ['buy', 'Попробуй купить Никитоса'],
+  ['tap10', 'Потыкай фигурку Никитоса 10 раз', 'hero'],
+  ['vasya', 'Напиши «вась» на клавиатуре (на телефоне — тапни 5 раз по «Никитос» в меню)', null],
+  ['where', 'В блоке «10 минут» жми «Написать ему „ты где?“», пока он не признается', 'wait'],
+  ['feed', 'В блоке «Питание» нажми «Покормить Никитоса 🍔» 10 раз', 'food'],
+  ['call', 'В блоке «Погнали» включи «Остаться дома сегодня»', 'go'],
+  ['vovchik', 'В блоке «Цвета» найди запретный цвет', 'colors'],
+  ['buy', 'Поймай кнопку «Оформить предзаказ»', 'price'],
 ];
 const found = new Set();
 const eggsBtn = document.getElementById('eggs'), eggPanel = document.getElementById('eggPanel'), eggList = document.getElementById('eggList');
 function renderEggs() {
   eggsBtn.textContent = (found.size === EGGS.length ? '🐣' : '🥚') + ' Пасхалки: ' + found.size + '/' + EGGS.length;
-  eggList.innerHTML = EGGS.map(([id, hint]) => `<li class="${found.has(id) ? 'done' : ''}">${found.has(id) ? '✅' : '🔒'} <span>${hint}</span></li>`).join('');
+  eggList.innerHTML = EGGS.map(([id, hint, to]) => `<li class="${found.has(id) ? 'done' : ''}" ${to ? `data-to="${to}" style="cursor:pointer"` : ''}>${found.has(id) ? '✅' : '🔒'} <span>${hint}</span></li>`).join('');
 }
 function egg(id) {
   if (found.has(id)) return;
   found.add(id); renderEggs();
   eggsBtn.classList.remove('bump'); void eggsBtn.offsetWidth; eggsBtn.classList.add('bump');
-  if (found.size === EGGS.length) setTimeout(() => { confetti(); toast('🐣 Все 7 пасхалок найдены. Ты настоящий Вась.', 4000); }, 1500);
+  if (found.size === EGGS.length) setTimeout(() => { confetti(); toast('🐣 Все 7 пасхалок найдены. Ты настоящий Вася.', 4000); }, 1500);
 }
 eggsBtn.onclick = e => { e.stopPropagation(); eggPanel.classList.toggle('show'); };
 document.addEventListener('click', e => { if (!eggPanel.contains(e.target)) eggPanel.classList.remove('show'); });
+eggList.addEventListener('click', e => {
+  const li = e.target.closest('li[data-to]'); if (!li) return;
+  eggPanel.classList.remove('show');
+  document.getElementById(li.dataset.to).scrollIntoView({ behavior: 'smooth', block: li.dataset.to === 'hero' ? 'start' : 'center' });
+});
 renderEggs();
 
 /* ---- "ты где?" chat ---- */
@@ -1103,7 +1127,7 @@ feedBtn.onclick = () => {
   if (fed >= 10) { toast('Он полностью заряжен. Больше не влезет. (Влезет.)'); return; }
   fed++;
   document.getElementById('feedBar').style.width = fed * 10 + '%';
-  document.getElementById('feedCount').textContent = fed >= 10 ? '⚡ Заряд 100%. Производительность +300%. Готов к Mobile Legends.' : 'Заряд: ' + fed * 10 + '%. ' + FEED_MSG[fed];
+  document.getElementById('feedCount').textContent = fed >= 10 ? '⚡ Заряд 100%. Производительность +300%. Готов к Rocket League.' : 'Заряд: ' + fed * 10 + '%. ' + FEED_MSG[fed];
   if (fed >= 10) { feedBtn.textContent = 'Никитос сыт 😌'; confetti(); hero.jump(); egg('feed'); }
 };
 
