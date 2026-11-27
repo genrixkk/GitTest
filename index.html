@@ -1097,8 +1097,8 @@ document.getElementById('reveal').addEventListener('click', () => {
   }
   document.getElementById('omt').scrollIntoView({ behavior: 'smooth', block: 'start' });
   finaleVoice.currentTime = 0; finaleVoice.play().catch(() => {});
-  setTimeout(() => { confetti(); chime(); }, 3300);
-  setTimeout(confetti, 3900);
+  setTimeout(() => { confetti(); chime(); }, 2450);
+  setTimeout(confetti, 4000);
 });
 
 // ---- easter egg: type "вась" (or "dfcm" on an English layout)
@@ -1129,9 +1129,9 @@ document.getElementById('watchBtn').onclick = () => {
   pv.currentTime = 0; pv.volume = .35; pv.play().catch(() => {});
   introVoice.currentTime = 0; setTimeout(() => introVoice.play().catch(() => {}), 300);
 };
-// the title lands together with the voice saying «Никитос. Восемнадцать. Про Макс.»
+// the title lands together with the voice saying «Никитос. Восемнадцать.» (~9.6 s)
 introVoice.addEventListener('timeupdate', () => {
-  if (introVoice.duration && introVoice.currentTime > introVoice.duration - 4.6 && !pt.classList.contains('show')) { pv.classList.add('dim'); pt.classList.add('show'); }
+  if (introVoice.duration && introVoice.currentTime > 9.5 && !pt.classList.contains('show')) { pv.classList.add('dim'); pt.classList.add('show'); }
 });
 pv.addEventListener('ended', () => { if (introVoice.paused) { pv.classList.add('dim'); pt.classList.add('show'); } });
 introVoice.addEventListener('ended', () => { promoTimer = setTimeout(closePromo, 2200); });
