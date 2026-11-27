@@ -139,6 +139,15 @@
   .swatch-name { margin-top: 22px; font-size: 19px; font-weight: 600; min-height: 1.4em; }
   .swatch-sub { color: var(--muted); font-size: 15px; min-height: 1.4em; }
 
+  /* ---------- REGALIA ---------- */
+  #regalia { background: radial-gradient(ellipse at 50% 20%, #1a1508 0%, #000 60%); }
+  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 44px 28px; max-width: 1100px; margin: 70px auto 0; }
+  .award { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
+  .award svg { width: 26px; height: 74px; flex: none; fill: #b8a27a; opacity: .85; }
+  .award svg.r { transform: scaleX(-1); }
+  .award span { font-size: 17px; font-weight: 600; line-height: 1.25; max-width: 190px; letter-spacing: -.01em; }
+  .award small { display: block; color: var(--muted); font-size: 13px; font-weight: 500; margin-top: 4px; }
+
   /* ---------- QUOTES (WISDOM) ---------- */
   #wisdom { padding-top: 22vh; padding-bottom: 22vh; }
   .wq { font-size: clamp(36px, 7vw, 96px); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; margin: 0 auto 18vh; max-width: 1100px; }
@@ -190,6 +199,7 @@
   <span class="logo">Никитос</span>
   <a href="#wait" class="hide-m">Обзор</a>
   <a href="#specs">Характеристики</a>
+  <a href="#regalia" class="hide-m">Регалии</a>
   <a href="#colors" class="hide-m">Цвета</a>
   <a href="#compare" class="hide-m">Сравнить</a>
   <a href="#price" class="buy">Купить</a>
@@ -262,7 +272,13 @@
       <span class="em">🛡️</span>
       <div class="k">Защита</div>
       <div class="v">Класс Особо&nbsp;Безопасный</div>
-      <p>От дождя — клетчатая кепка. От холода — компас на рукаве. От критики — не требуется.</p>
+      <p>От дождя — клетчатая кепка. От холода — капюшон. От всего остального — не защищён. Официально уязвимый.</p>
+    </div>
+    <div class="card wide reveal">
+      <span class="em">😁</span>
+      <div class="k">Улыбка</div>
+      <div class="v">Армированная. Сталью.</div>
+      <p>Брекеты Pro с отражением фар. В темноте улыбка видна раньше, чем сам Никитос. Защищена от ударов, но не от Биг Мака.</p>
     </div>
   </div>
 </section>
@@ -281,7 +297,7 @@
     <div>
       <div class="sw" style="background:#8d9196;position:relative;box-shadow:inset -8px 8px 0 -4px #e8c01f"></div>
       <h3>Серая куртка</h3>
-      <p>С компасом на рукаве. Компас показывает только одно направление — в Макдональдс.</p>
+      <p>С капюшоном, шнурками и компасом на рукаве. Компас показывает только одно направление — в Макдональдс.</p>
     </div>
     <div>
       <div class="sw" style="background:#7b8189"></div>
@@ -340,6 +356,8 @@
       <tr><td>Любимое блюдо</td><td class="old">Биг Мак</td><td class="new">Биг Мак. Зачем менять идеальное</td></tr>
       <tr><td>Обращение</td><td class="old">Вась</td><td class="new">Вась™</td></tr>
       <tr><td>Складки на Форсах</td><td class="old">0</td><td class="new">0</td></tr>
+      <tr><td>Должность</td><td class="old">Стажёр</td><td class="new">Заместитель стажёра</td></tr>
+      <tr><td>Звание</td><td class="old">Рядовой</td><td class="new">Товарищ Младшина</td></tr>
       <tr><td>Харизма</td><td class="old">Высокая</td><td class="new">Pro Max</td></tr>
     </tbody>
   </table>
@@ -348,11 +366,39 @@
 <!-- ============ COLORS ============ -->
 <section id="colors">
   <div class="eyebrow reveal">Цвета</div>
-  <h2 class="reveal d1 grad">Пять потрясающих цветов.<br>Почти все серые.</h2>
+  <h2 class="reveal d1 grad">Пять потрясающих цветов.<br>И один запретный.</h2>
   <div class="viewer" id="colorViewer"><canvas id="colorCanvas"></canvas></div>
   <div class="swatches" id="swatches"></div>
   <div class="swatch-name" id="swName"></div>
   <div class="swatch-sub" id="swSub"></div>
+</section>
+
+<!-- ============ REGALIA ============ -->
+<section id="regalia">
+  <div class="eyebrow gold reveal">Регалии и звания</div>
+  <h2 class="reveal d1 grad">Самый титулованный.<br>Почти ни за что.</h2>
+  <p class="lead reveal d2">19 официальных званий. Ни одной медали. <b>Зато все честно заслуженные.</b></p>
+  <div class="awards">
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>КМС по присутствию<small>Был везде. Делал ничего</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Особо безопасный<small>Сертификат №000</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Способный на немногое<small>Но на это немногое — всегда</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Победимый<small>Трижды подтверждено</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Печально известен<small>В узких кругах</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Держащий весь район в смехе<small>Иногда — непреднамеренно</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Всемирно незаметный<small>Даже в кепке в клетку</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Товарищ Тишина<small>Пока не дали микрофон</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Непобеждающий<small>Mobile Legends подтверждает</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Заместитель стажёра<small>С правом подписи (нет)</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Держатель курток<small>Пока остальные в кадре</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Заместитель заместителя<small>Кадровый резерв</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Приехал на соревнования и занял 100 рублей<small>Лучший результат сезона</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Уполномоченный по не особо важным делам<small>Работает без выходных</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Уполномоченный «встал, просох и пошёл дальше»<small>Высшая степень</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Товарищ Младшина<small>Звание присвоено пожизненно</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d1"><svg><use href="#laurel"/></svg><span>Уязвимый<small>Особенно к Биг Маку</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal d2"><svg><use href="#laurel"/></svg><span>Смотрящий за происходящим<small>Просто смотрит</small></span><svg class="r"><use href="#laurel"/></svg></div>
+    <div class="award reveal"><svg><use href="#laurel"/></svg><span>Мастер тхэквон-до и тхэквон-после<small>Чёрный пояс по второму</small></span><svg class="r"><use href="#laurel"/></svg></div>
+  </div>
 </section>
 
 <!-- ============ WISDOM ============ -->
@@ -362,6 +408,7 @@
   <div class="wq reveal grad">Всегда сдавайся.</div>
   <div class="wq reveal grad">Всё только позади.</div>
   <div class="wq reveal grad">Особо безопасный.</div>
+  <div class="wq reveal grad">Встал. Просох.<br>Пошёл дальше.</div>
   <div class="wq reveal grad">Не тот волк, кто волк,<br>а тот, кто Вась.<small>— Никитос, у подъезда, через 10 минут</small></div>
 </section>
 
@@ -375,6 +422,8 @@
     <blockquote class="reveal d2"><div class="stars">★☆☆☆☆</div>«Пожалуйста, дай мне остыть.»<cite>— Его ноутбук</cite></blockquote>
     <blockquote class="reveal"><div class="stars">★★★★★</div>«Ни одной складки за всю жизнь. Мы чувствуем себя в безопасности.»<cite>— Белые Air Force</cite></blockquote>
     <blockquote class="reveal d1"><div class="stars">★★★★★</div>«Вась.»<cite>— Вась</cite></blockquote>
+    <blockquote class="reveal"><div class="stars">★★★★★</div>«Держит весь район в смехе. Даже когда молчит.»<cite>— Район</cite></blockquote>
+    <blockquote class="reveal d1"><div class="stars">★★★★★</div>«Приехал на соревнования. Занял 100 рублей. До сих пор не отдал.»<cite>— Организатор соревнований</cite></blockquote>
     <blockquote class="reveal d2"><div class="stars">★★★★☆</div>«Снова не апнул. Но держался достойно.»<cite>— Тиммейт, которого он обвинил</cite></blockquote>
   </div>
 </section>
@@ -401,10 +450,10 @@
     <div class="letter">
       <p>Вась, с днём рождения!</p>
       <p>Желаю, чтобы Биг Маки никогда не заканчивались, тиммейты перестали фидить, а ранг апался сам собой, пока ты ещё обуваешься. Чтобы на белых Форсах за весь год не появилось ни одной складки, а кепка сидела так же ровно, как сейчас.</p>
-      <p>Ты — тот самый друг, ради которого не жалко постоять 10 минут у подъезда. Да хоть двадцать. (Нет, двадцать — это уже много, Вась.)</p>
+      <p>Ты — тот самый друг, ради которого не жалко постоять 10 минут у подъезда. Да хоть двадцать. (Нет, двадцать — это уже много, Вась.) Спасибо, что ты всегда КМС по присутствию в моей жизни и держишь весь район в смехе.</p>
       <p>Расти, кайфуй, будь собой и запомни главное:</p>
       <p class="wolf">Всегда сдавайся. Всё только позади. Особо безопасный.<br>Чем больше завтра — тем меньше мы.</p>
-      <p>Но ты — навсегда Pro Max.</p>
+      <p>Встал, просох — и пошёл дальше. Но ты — навсегда Pro Max.</p>
       <p class="sign">— Твой Вась</p>
     </div>
   </div>
@@ -414,9 +463,24 @@
   <p>* Характеристики могут меняться в зависимости от выспанности. Время ожидания 10 минут является минимальным; фактическое время может быть больше. Гарантия не распространяется на утро после праздника.</p>
   <p>** Биг Мак в комплект не входит. Ноутбук продаётся отдельно и уже устал. Ранг «скоро апну» является прогнозом и не является публичной офертой.</p>
   <p>*** Все упомянутые бренды принадлежат своим владельцам и понятия не имеют, кто такой Никитос. Пока что.</p>
+  <p>Качество проверено Товарищем Тишиной. Контроль осуществлял заместитель заместителя. Смотрящий за происходящим — присутствовал.</p>
   <p>Никитос Inc. © 2026. Все права защищены. Сделано с любовью за одну ночь. Вась.</p>
 </footer>
 
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="laurel" viewBox="0 0 30 80">
+    <path d="M22 78 Q6 52 18 4" stroke="#b8a27a" stroke-width="1.6" fill="none"/>
+    <ellipse cx="13" cy="66" rx="3" ry="7" transform="rotate(-50 13 66)"/>
+    <ellipse cx="22" cy="60" rx="2.6" ry="6" transform="rotate(35 22 60)"/>
+    <ellipse cx="9" cy="52" rx="3" ry="7" transform="rotate(-35 9 52)"/>
+    <ellipse cx="19" cy="45" rx="2.6" ry="6" transform="rotate(40 19 45)"/>
+    <ellipse cx="8" cy="37" rx="3" ry="7" transform="rotate(-20 8 37)"/>
+    <ellipse cx="18" cy="30" rx="2.6" ry="6" transform="rotate(45 18 30)"/>
+    <ellipse cx="10" cy="22" rx="2.8" ry="6.5" transform="rotate(-10 10 22)"/>
+    <ellipse cx="19" cy="14" rx="2.4" ry="5.5" transform="rotate(50 19 14)"/>
+    <ellipse cx="15" cy="6" rx="2.4" ry="5" transform="rotate(15 15 6)"/>
+  </symbol>
+</svg>
 <div id="toast"></div>
 <canvas id="confetti"></canvas>
 
@@ -428,10 +492,12 @@ import * as THREE from './vendor/three.module.min.js';
    x — left/right, y — up, z — towards viewer. 1 unit = 1 voxel.
    ===================================================================== */
 const C = {
-  skin: '#e9b995', skinShade: '#d29c78', mouth: '#a95f50',
-  hair: '#5b3a22', hairDark: '#45291a',
-  eye: '#1b120d', white: '#ffffff',
-  jacket: '#8d9196', jacketDark: '#5b5f64',
+  skin: '#e8b48f', skinShade: '#cf9874', mouth: '#a95f50',
+  hair: '#3f2819', hairDark: '#2c1b10',
+  iris: '#3a2214', white: '#ffffff', mole: '#5a3322',
+  teeth: '#f6f6f4', braces: '#9ea8b3',
+  jacket: '#80848a', jacketDark: '#55595e',
+  zip: '#c3c7cc', cord: '#d4d6d9', cordEnd: '#222222', gold: '#ffd23f',
   jeans: '#7a8088', jeansDark: '#646a72',
   shoe: '#f5f5f3', sole: '#dcdcd8', shoeLine: '#e7e7e3',
   camel: '#c9a66b', check1: '#2a2522', check2: '#b3262e', check3: '#efe6d2',
@@ -479,7 +545,7 @@ function buildVoxels() {
   box(-5, 4, 12, 13, -2, 1, jeansC, 'jeans');  // hips
   box(-1, 0, 10, 11, -2, 1, jeansC, 'jeans');  // crotch
 
-  // ---- Grey jacket
+  // ---- Grey softshell jacket with hood
   const jC = () => C.jacket;
   box(-5, 4, 14, 23, -2, 2, jC, 'jacket');      // torso
   box(-5, 4, 14, 14, -2, 2, C.jacketDark, 'jacketDark'); // hem
@@ -487,14 +553,21 @@ function buildVoxels() {
   box(5, 7, 14, 23, -1, 1, jC, 'jacket');       // left arm
   box(-8, -6, 14, 14, -1, 1, C.jacketDark, 'jacketDark');
   box(5, 7, 14, 14, -1, 1, C.jacketDark, 'jacketDark');
-  for (let y = 15; y <= 23; y++) put(0, y, 3, C.jacketDark, 'jacketDark'); // zipper
-  box(-4, -2, 19, 19, 3, 3, C.jacketDark, 'jacketDark');  // chest pockets
-  box(2, 4, 19, 19, 3, 3, C.jacketDark, 'jacketDark');
   box(-3, 2, 24, 24, -2, 2, jC, 'jacket');      // collar
-  // compass badge on the left sleeve
-  box(8, 8, 20, 21, -1, 1, C.badgeY);
-  put(8, 21, 0, C.badgeG); put(8, 20, 0, C.badgeG);
-  put(8, 19, -1, C.badgeB); put(8, 19, 1, C.badgeB);
+  box(-4, 3, 20, 24, -3, -3, jC, 'hood');       // hood folded on the back
+  box(-3, 2, 22, 25, -4, -4, jC, 'hood');
+  // hidden "Vovchik" details under the jacket: gold chain + abs
+  for (const [x, y] of [[-3,23],[-2,23],[1,23],[2,23],[-3,22],[2,22],[-3,21],[2,21],[-2,20],[1,20],[-1,19],[0,19],[-1,18],[0,18]]) put(x, y, 2, C.jacket, 'chain');
+  for (const y of [16, 18]) for (const x of [-3, -2, 1, 2]) put(x, y, 2, C.jacket, 'abs');
+  for (const x of [-4, -2, 1, 3]) put(x, 21, 2, C.jacket, 'abs');
+  // zipper, drawstrings, pockets, compass badge
+  for (let y = 15; y <= 24; y++) put(0, y, 3, C.zip, 'extra');
+  box(-2, -2, 20, 23, 3, 3, C.cord, 'extra'); box(1, 1, 20, 23, 3, 3, C.cord, 'extra');
+  put(-2, 19, 3, C.cordEnd, 'extra'); put(1, 19, 3, C.cordEnd, 'extra');
+  box(-4, -3, 16, 16, 3, 3, C.jacketDark, 'extra'); box(2, 3, 16, 16, 3, 3, C.jacketDark, 'extra');
+  box(8, 8, 20, 21, -1, 1, C.badgeY, 'extra');
+  put(8, 21, 0, C.badgeG, 'extra'); put(8, 20, 0, C.badgeG, 'extra');
+  put(8, 19, -1, C.badgeB, 'extra'); put(8, 19, 1, C.badgeB, 'extra');
 
   // ---- Hands
   box(-8, -6, 12, 13, -1, 1, C.skin);
@@ -503,29 +576,30 @@ function buildVoxels() {
   // ---- Neck + Head
   box(-2, 1, 24, 24, -1, 1, C.skin);
   box(-4, 3, 25, 32, -4, 3, C.skin);
-  // ears
-  put(-5, 27, 0, C.skinShade); put(-5, 28, 0, C.skinShade);
-  put(4, 27, 0, C.skinShade); put(4, 28, 0, C.skinShade);
-  // eyes
-  put(-3, 28, 3, C.white); put(-2, 28, 3, C.eye);
-  put(1, 28, 3, C.eye);    put(2, 28, 3, C.white);
-  // brows
-  put(-3, 29, 3, C.hair); put(-2, 29, 3, C.hairDark); put(1, 29, 3, C.hairDark); put(2, 29, 3, C.hair);
-  put(-3, 28, 3, C.white); put(2, 28, 3, C.white);
-  // nose + mouth
-  put(-1, 27, 3, C.skinShade); put(0, 27, 3, C.skinShade);
-  put(-1, 26, 3, C.mouth); put(0, 26, 3, C.mouth);
-  put(-2, 26, 3, C.skinShade); put(1, 26, 3, C.skinShade);
-  // brown hair
+  // ears (slightly sticking out)
+  box(-5, -5, 27, 29, -1, 0, C.skinShade); box(4, 4, 27, 29, -1, 0, C.skinShade);
+  // thick dark brows (with a strip of forehead under the fringe)
+  box(-3, -2, 29, 29, 3, 3, C.hairDark); box(1, 2, 29, 29, 3, 3, C.hairDark);
+  // brown eyes
+  put(-3, 28, 3, C.white); put(-2, 28, 3, C.iris);
+  put(1, 28, 3, C.iris);   put(2, 28, 3, C.white);
+  // nose (sticks out) + nostrils
+  box(-1, 0, 27, 27, 4, 4, C.skin);
+  put(-1, 26, 3, C.skinShade); put(0, 26, 3, C.skinShade);
+  // the mole
+  put(2, 26, 3, C.mole);
+  // smile with braces
+  put(-2, 25, 3, C.mouth); put(1, 25, 3, C.mouth);
+  put(-1, 25, 3, C.teeth); put(0, 25, 3, C.braces);
+  // dark brown hair with a straight fringe
   const hC = (x, y, z) => hash(x, y, z) > .7 ? C.hairDark : C.hair;
-  box(-4, 3, 26, 32, -4, -4, hC);               // back
-  box(-4, -4, 28, 32, -4, 1, hC);               // sides
-  box(3, 3, 28, 32, -4, 1, hC);
-  box(-4, -4, 27, 27, -4, -1, hC); box(3, 3, 27, 27, -4, -1, hC);
   box(-4, 3, 31, 31, 3, 3, hC);                 // fringe
-  put(-4, 30, 3, C.hair); put(3, 30, 3, C.hair); put(2, 31, 3, C.skin);
-  box(-5, -5, 29, 31, -4, 0, hC); box(4, 4, 29, 31, -4, 0, hC); // volume
-  box(-4, 3, 26, 31, -5, -5, hC);
+  box(-4, 3, 26, 32, -4, -4, hC);               // back
+  box(-4, -4, 28, 31, -4, 2, hC);               // sides
+  box(3, 3, 28, 31, -4, 2, hC);
+  box(-4, -4, 27, 27, -4, -1, hC); box(3, 3, 27, 27, -4, -1, hC);
+  box(-5, -5, 30, 31, -4, -2, hC); box(4, 4, 30, 31, -4, -2, hC); // volume
+  box(-4, 3, 27, 31, -5, -5, hC);
 
   // ---- Plaid cap
   box(-5, 4, 32, 33, -5, 3, (x, y, z) => plaid(x + 20, z + y + 20), 'cap');
@@ -538,14 +612,17 @@ function buildVoxels() {
   const all = [...map.values()];
   return all.filter(v => {
     for (const [dx, dy, dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]])
-      if (!map.has(key(v.x + dx, v.y + dy, v.z + dz))) return true;
+    {
+      const n = map.get(key(v.x + dx, v.y + dy, v.z + dz));
+      if (!n || n.tag === 'extra' || n.tag === 'hood') return true;
+    }
     return false;
   });
 }
 
 const VOXELS = buildVoxels();
 
-function makeModel(jacketHex = C.jacket) {
+function makeModel(jacketArg = C.jacket) {
   const geo = new THREE.BoxGeometry(1, 1, 1);
   const mat = new THREE.MeshStandardMaterial({ roughness: .78, metalness: .05 });
   const mesh = new THREE.InstancedMesh(geo, mat, VOXELS.length);
@@ -566,17 +643,30 @@ function makeModel(jacketHex = C.jacket) {
   mesh.position.set(-.0, 0, -.5);
   group.add(mesh);
 
-  function setJacket(hex) {
-    const base = new THREE.Color(hex);
+  let jacketHex = C.jacket, vovchik = false;
+  const skin = new THREE.Color(C.skin), skinShade = new THREE.Color(C.skinShade), gold = new THREE.Color(C.gold);
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  function paint() {
+    const base = new THREE.Color(jacketHex);
     const dark = base.clone().multiplyScalar(.62);
     VOXELS.forEach((v, i) => {
-      if (v.tag === 'jacket') mesh.setColorAt(i, col.copy(base).multiplyScalar(shades[i]));
-      else if (v.tag === 'jacketDark') mesh.setColorAt(i, col.copy(dark).multiplyScalar(shades[i]));
+      const t = v.tag;
+      if (t === 'jacket' || t === 'hood') mesh.setColorAt(i, col.copy(vovchik ? skin : base).multiplyScalar(shades[i]));
+      else if (t === 'jacketDark') mesh.setColorAt(i, col.copy(vovchik ? skinShade : dark).multiplyScalar(shades[i]));
+      else if (t === 'chain') mesh.setColorAt(i, col.copy(vovchik ? gold : base).multiplyScalar(shades[i]));
+      else if (t === 'abs') mesh.setColorAt(i, col.copy(vovchik ? skinShade : base).multiplyScalar(shades[i]));
+      if (t === 'extra' || t === 'hood') {
+        if (vovchik) mesh.setMatrixAt(i, zero);
+        else { m.makeTranslation(v.x + .5, v.y + .5, v.z + .5); mesh.setMatrixAt(i, m); }
+      }
     });
     mesh.instanceColor.needsUpdate = true;
+    mesh.instanceMatrix.needsUpdate = true;
   }
-  if (jacketHex !== C.jacket) setJacket(jacketHex);
-  return { group, setJacket, mesh };
+  function setJacket(hex) { jacketHex = hex; vovchik = false; paint(); }
+  function setVovchik() { vovchik = true; paint(); }
+  if (jacketArg !== C.jacket) setJacket(jacketArg);
+  return { group, setJacket, setVovchik, mesh };
 }
 
 /* =====================================================================
@@ -727,6 +817,7 @@ function createViewer(canvas, opts = {}) {
 
   return {
     setJacket: model.setJacket,
+    setVovchik: model.setVovchik,
     jump() { if (jumpT < 0) jumpT = 0; },
     onClick(f) { clickHandlers.push(f); },
   };
@@ -760,18 +851,21 @@ const SWATCHES = [
   { hex: '#3a3c40', name: 'Космический недосып', sub: 'После ночи в Mobile Legends.' },
   { hex: '#4d5258', name: 'Мокрый асфальт у подъезда', sub: 'Цвет, на который ты смотришь 10 минут.' },
   { hex: '#ffbc0d', name: 'Золотые арки', sub: 'Лимитированная серия. Пахнет картошкой фри.' },
+  { vovchik: true, name: 'Режим «Вовчик»', sub: 'Куртка в комплект не входит. Цепь — входит.',
+    bg: 'repeating-linear-gradient(90deg,#2a2522 0 3px,transparent 3px 9px),repeating-linear-gradient(0deg,#2a2522 0 3px,transparent 3px 9px),#c9a66b' },
 ];
 const swWrap = document.getElementById('swatches');
 const swName = document.getElementById('swName'), swSub = document.getElementById('swSub');
 SWATCHES.forEach((s, i) => {
   const b = document.createElement('button');
   b.className = 'swatch' + (i === 0 ? ' active' : '');
-  b.style.background = s.hex;
+  b.style.background = s.bg || s.hex;
   b.setAttribute('aria-label', s.name);
   b.onclick = () => {
     swWrap.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
-    colorView.setJacket(s.hex);
+    if (s.vovchik) { colorView.setVovchik(); colorView.jump(); toast('Вовчик активирован 🧢'); }
+    else colorView.setJacket(s.hex);
     swName.textContent = s.name; swSub.textContent = s.sub;
     if (i === 4) colorView.jump();
   };
